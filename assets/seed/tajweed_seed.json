@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "source": "Rule names, marker codes and colours follow the AlQuran Cloud Tajweed guide (https://alquran.cloud/tajweed-guide). Plain-language lesson text is original educational summary, not a religious ruling.",
+  "rules": [
+    {
+      "id": "ham_wasl",
+      "code": "h",
+      "title": "Hamzat al-Wasl",
+      "arabicTitle": "همزة الوصل",
+      "color": "#AAAAAA",
+      "summary": "A connecting hamzah at the start of a word. It is written in the Uthmani text but is not pronounced when joining to the previous word.",
+      "lesson": ["Find the small hamzah at the beginning of the marked word.", "When continuing from the previous word, pass over it without a stop.", "When starting the phrase, it is pronounced with a short vowel."],
+      "exampleRef": "1:1",
+      "questions": [
+        {"id": "ham_wasl_q1", "prompt": "What does the grey hamzat al-wasl marker tell you?", "options": ["It is always pronounced loudly", "It connects and is skipped when joining words", "It means stretch for six beats", "It is a stop sign"], "correctIndex": 1, "feedback": "Correct. Hamzat al-wasl is written but dropped when connecting to what came before."},
+        {"id": "ham_wasl_q2", "prompt": "Which marker code is used for hamzat al-wasl in the annotated sample?", "options": ["[n[", "[h:", "[q[", "[p["], "correctIndex": 1, "feedback": "Right: [h: ...] marks the connecting hamzah."}
+      ]
+    },
+    {
+      "id": "laam_shamsiyah",
+      "code": "l",
+      "title": "Lam Shamsiyyah",
+      "arabicTitle": "لام شمسية",
+      "color": "#AAAAAA",
+      "summary": "The lam of the definite article blends into a following solar letter, so it is not pronounced separately.",
+      "lesson": ["Look at the lam directly before the marked letter.", "A solar letter absorbs the lam's sound.", "Keep the flow smooth and avoid saying a separate 'l'."],
+      "exampleRef": "1:1",
+      "questions": [
+        {"id": "lam_q1", "prompt": "What happens to a lam shamsiyyah in recitation?", "options": ["It is stretched for six beats", "It is assimilated into the next solar letter", "It becomes a qalqalah", "It is pronounced as a long 'l'"], "correctIndex": 1, "feedback": "Correct. It merges into the solar letter."}
+      ]
+    },
+    {
+      "id": "madda_normal",
+      "code": "n",
+      "title": "Madda Normal",
+      "arabicTitle": "مد عادي",
+      "color": "#537FFF",
+      "summary": "A natural stretch of roughly two vowel beats on an alif, waw or ya carrying the madd sign.",
+      "lesson": ["Spot the madd sign above a long vowel.", "Hold the sound for about two beats, no more.", "Keep the length steady rather than exaggerated."],
+      "exampleRef": "1:1",
+      "questions": [
+        {"id": "madd_n_q1", "prompt": "How long is a normal madd usually held?", "options": ["One beat", "About two beats", "Six beats", "As long as possible"], "correctIndex": 1, "feedback": "Yes. Madda normal is about two vowel beats."},
+        {"id": "madd_n_q2", "prompt": "Which marker indicates normal madd in the annotated text?", "options": ["[n[", "[m[", "[o[", "[q["], "correctIndex": 0, "feedback": "Correct: [n[ marks madda normal."}
+      ]
+    },
+    {
+      "id": "madda_permissible",
+      "code": "p",
+      "title": "Madda Jaiz (Permissible)",
+      "arabicTitle": "مد جائز",
+      "color": "#4050FF",
+      "summary": "A madd that may be shortened or lengthened within the recognized permitted ranges while reciting carefully.",
+      "lesson": ["Find the marked long vowel at a word end.", "Learn the permitted lengths from a qualified teacher.", "Practise consistency rather than inventing your own timing."],
+      "exampleRef": "55:1",
+      "questions": [
+        {"id": "madd_j_q1", "prompt": "Why is this madd called 'permissible'?", "options": ["It has more than one accepted length", "It may be dropped entirely", "It only occurs in the Qur'an", "It applies to every long vowel"], "correctIndex": 0, "feedback": "Correct. There are accepted shorter and longer readings."}
+      ]
+    },
+    {
+      "id": "madda_obligatory",
+      "code": "o",
+      "title": "Madda Wajib (Obligatory)",
+      "arabicTitle": "مد واجب",
+      "color": "#2144C1",
+      "summary": "A required prolongation, commonly where a madd sign meets a hamzah in the same word.",
+      "lesson": ["Notice the madd sign together with a hamzah.", "Hold the stretch for the required measured length.", "Compare with your teacher's recitation to refine timing."],
+      "exampleRef": "2:255",
+      "questions": [
+        {"id": "madd_w_q1", "prompt": "Which combination often creates madda wajib?", "options": ["A silent lam before a moon letter", "A madd sign followed by a hamzah in the same word", "Two identical consonants", "A final qalqalah letter"], "correctIndex": 1, "feedback": "Correct. A madd letter plus hamzah in one word is a common case."}
+      ]
+    },
+    {
+      "id": "qalaqah",
+      "code": "q",
+      "title": "Qalqalah",
+      "arabicTitle": "قلقلة",
+      "color": "#DD0008",
+      "summary": "A small bouncing echo on the letters ق ط ب ج د when they are quiet (sukūn), especially at a stop.",
+      "lesson": ["Identify the qalqalah letters with a sukūn.", "Give a light echo, not an extra full vowel.", "Keep it subtle and even."],
+      "exampleRef": "112:1",
+      "questions": [
+        {"id": "qal_q1", "prompt": "Which set contains qalqalah letters?", "options": ["ق ط ب ج د", "س ش ص ض", "ع ح غ خ", "م ن و ي"], "correctIndex": 0, "feedback": "Correct: ق ط ب ج د are the qalqalah letters."},
+        {"id": "qal_q2", "prompt": "When is qalqalah most clearly heard?", "options": ["On any long vowel", "When a qalqalah letter is quiet or at a stop", "Only at the start of a surah", "On every hamzah"], "correctIndex": 1, "feedback": "Right. It is heard when the letter carries sukūn, especially when stopping."}
+      ]
+    },
+    {
+      "id": "ghunnah",
+      "code": "g",
+      "title": "Ghunnah",
+      "arabicTitle": "غنة",
+      "color": "#FF7E1E",
+      "summary": "A nasal resonance, about two beats, on a noon or meem carrying a shaddah.",
+      "lesson": ["Find the noon or meem with a shaddah.", "Let the sound resonate in the nose.", "Hold it for about two beats without adding a new vowel."],
+      "exampleRef": "114:1",
+      "questions": [
+        {"id": "ghn_q1", "prompt": "Where is ghunnah produced?", "options": ["In the throat only", "As a nasal resonance", "On the lips only", "By lengthening every vowel"], "correctIndex": 1, "feedback": "Correct. Ghunnah is nasal resonance."}
+      ]
+    },
+    {
+      "id": "ikhfa",
+      "code": "f",
+      "title": "Ikhfa",
+      "arabicTitle": "إخفاء",
+      "color": "#9400A8",
+      "summary": "A noon sakinah or tanwīn before certain letters is hidden: pronounced with a light nasal sound, without a clear 'n'.",
+      "lesson": ["Look for a quiet noon or tanwīn before one of the ikhfa letters.", "Keep the 'n' sound hidden rather than fully pronounced.", "Hold a gentle nasal sound, then continue into the next letter."],
+      "exampleRef": "2:255",
+      "questions": [
+        {"id": "ikh_q1", "prompt": "What does 'ikhfa' mean in this context?", "options": ["Making the 'n' sound clear", "Hiding the 'n' sound with nasal resonance", "Doubling the letter", "Lengthening a vowel for six beats"], "correctIndex": 1, "feedback": "Correct. Ikhfa hides the noon sound while keeping a light ghunnah."}
+      ]
+    },
+    {
+      "id": "idgham_ghunnah",
+      "code": "a",
+      "title": "Idgham with Ghunnah",
+      "arabicTitle": "إدغام بغنة",
+      "color": "#169777",
+      "summary": "A quiet noon or tanwīn merges into ي, ن, م or و, with nasal resonance.",
+      "lesson": ["Find the quiet noon or tanwīn followed by one of the four letters.", "Merge the sound into the next letter.", "Keep the nasal resonance for two beats."],
+      "exampleRef": "2:255",
+      "questions": [
+        {"id": "idg_q1", "prompt": "Which letters follow a noon in idgham with ghunnah?", "options": ["ي ن م و", "ق ط ب ج د", "ل ر", "ب م"], "correctIndex": 0, "feedback": "Correct: ي ن م و, remembered by the phrase 'yanmuwā'."}
+      ]
+    }
+  ]
+}

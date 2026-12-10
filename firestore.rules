@@ -1,0 +1,96 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function owns(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function incomingUid() {
+      return request.resource.data.uid;
+    }
+
+    function existingUid() {
+      return resource.data.uid;
+    }
+
+    function validText(field, maxLength) {
+      return request.resource.data.get(field, '') is string
+        && request.resource.data.get(field, '').size() <= maxLength;
+    }
+
+    match /users/{userId} {
+      allow read, delete: if owns(userId);
+      allow create, update: if owns(userId) && incomingUid() == userId;
+    }
+
+    match /bookmarks/{docId} {
+      allow read: if signedIn() && owns(existingUid());
+      allow create: if signedIn() && owns(incomingUid());
+      allow update: if signedIn() && owns(existingUid()) && owns(incomingUid());
+      allow delete: if signedIn() && owns(existingUid());
+    }
+
+    match /readingProgress/{userId} {
+      allow read, delete: if owns(userId);
+      allow create, update: if owns(userId) && owns(incomingUid());
+    }
+
+    match /tajweedProgress/{docId} {
+      allow read: if signedIn() && owns(existingUid());
+      allow create: if signedIn() && owns(incomingUid()) && validText('ruleId', 80);
+      allow update: if signedIn() && owns(existingUid()) && owns(incomingUid());
+      allow delete: if signedIn() && owns(existingUid());
+    }
+
+    match /hifzPlans/{docId} {
+      allow read: if signedIn() && owns(existingUid());
+      allow create: if signedIn() && owns(incomingUid())
+        && request.resource.data.surahNumber is int
+        && request.resource.data.startVerse is int
+        && request.resource.data.endVerse is int
+        && request.resource.data.endVerse >= request.resource.data.startVerse;
+      allow update: if signedIn() && owns(existingUid()) && owns(incomingUid());
+      allow delete: if signedIn() && owns(existingUid());
+    }
+
+    match /memorizedVerses/{docId} {
+      allow read: if signedIn() && owns(existingUid());
+      allow create: if signedIn() && owns(incomingUid())
+        && request.resource.data.state in ['memorized', 'needsReview'];
+      allow update: if signedIn() && owns(existingUid()) && owns(incomingUid())
+        && request.resource.data.state in ['memorized', 'needsReview'];
+      allow delete: if signedIn() && owns(existingUid());
+    }
+
+    match /revisionLogs/{docId} {
+      allow read: if signedIn() && owns(existingUid());
+      allow create: if signedIn() && owns(incomingUid())
+        && request.resource.data.recalled is bool;
+      allow update: if signedIn() && owns(existingUid()) && owns(incomingUid());
+      allow delete: if signedIn() && owns(existingUid());
+    }
+
+    match /aiPlans/{docId} {
+      allow read: if signedIn() && owns(existingUid());
+      allow create: if signedIn() && owns(incomingUid())
+        && validText('summary', 400)
+        && request.resource.data.get('source', 'local') in ['llm', 'cache', 'local'];
+      allow update: if signedIn() && owns(existingUid()) && owns(incomingUid());
+      allow delete: if signedIn() && owns(existingUid());
+    }
+
+    match /quizzes/{docId} {
+      allow read: if signedIn() && owns(existingUid());
+      allow create: if signedIn() && owns(incomingUid())
+        && validText('ruleId', 80)
+        && request.resource.data.selectedIndex is int;
+      allow update: if signedIn() && owns(existingUid()) && owns(incomingUid());
+      allow delete: if signedIn() && owns(existingUid());
+    }
+  }
+}
