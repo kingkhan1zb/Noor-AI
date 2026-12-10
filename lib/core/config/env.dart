@@ -72,13 +72,24 @@ class EnvConfig {
   );
   static const String llmApiKey = String.fromEnvironment('NOOR_LLM_API_KEY');
 
+  // Compile-time environment values must be referenced as `const` expressions
+  // (a runtime `String.fromEnvironment(name)` throws on the web release
+  // compiler), so the supported keys are declared once here.
+  static const Map<String, String> _env = {
+    'NOOR_LLM_MAX_TOKENS': String.fromEnvironment('NOOR_LLM_MAX_TOKENS'),
+    'NOOR_LLM_MAX_TOKENS_FIELD': String.fromEnvironment('NOOR_LLM_MAX_TOKENS_FIELD'),
+    'NOOR_LLM_TEMPERATURE': String.fromEnvironment('NOOR_LLM_TEMPERATURE'),
+    'NOOR_LLM_TIMEOUT_SECONDS': String.fromEnvironment('NOOR_LLM_TIMEOUT_SECONDS'),
+    'NOOR_LLM_MAX_RETRIES': String.fromEnvironment('NOOR_LLM_MAX_RETRIES'),
+  };
+
   static int _int(String name, int fallback) {
-    final raw = String.fromEnvironment(name);
+    final raw = _env[name] ?? '';
     return raw.isEmpty ? fallback : (int.tryParse(raw) ?? fallback);
   }
 
   static double _double(String name, double fallback) {
-    final raw = String.fromEnvironment(name);
+    final raw = _env[name] ?? '';
     return raw.isEmpty ? fallback : (double.tryParse(raw) ?? fallback);
   }
 
